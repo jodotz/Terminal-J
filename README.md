@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="128" alt="Terminal-J icon">
+  <img src="icon.ico" width="128" alt="Terminal-J icon">
 </p>
 
 <h1 align="center">Terminal-J</h1>
