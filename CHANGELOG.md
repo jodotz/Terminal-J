@@ -2,6 +2,15 @@
 
 All notable changes to Terminal-J are listed here, newest first.
 
+## 0.3
+
+### Added
+- **Push** button, above Pull: `git push`, `git push -u origin <branch>` (chosen automatically for a branch's first push), `git push --force-with-lease` and `git push --tags`. It shows how many commits are waiting to go up and warns when you need to pull first.
+
+### Changed
+- In every git panel, each command's explanation now sits in its own block right under that command, and folds open and closed with **> what it does**. The **Explain git commands** setting now decides whether the notes start open.
+- The README and guides now use `icon.ico` for the Terminal-J icon.
+
 ## 0.2
 
 ### Added

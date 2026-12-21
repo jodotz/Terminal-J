@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="128" alt="Terminal-J icon">
+  <img src="icon.ico" width="128" alt="Terminal-J icon">
 </p>
 
 <h1 align="center">Terminal-J</h1>
@@ -8,7 +8,7 @@
   A friendlier way to use <b>Git Bash</b>: shortcuts for everyday git work that also teach you the real commands as you go.
 </p>
 
-<p align="center"><b>Version 0.2</b> · <a href="HOW-TO-USE.md">How to use</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><b>Version 0.3</b> · <a href="HOW-TO-USE.md">How to use</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 ---
 
@@ -17,7 +17,7 @@
 Terminal-J is a Windows app that runs a real Git Bash session inside a cleaner window. It has two sides:
 
 - **Console:** works just like Git Bash. Type any command you normally would.
-- **Interface:** buttons for common jobs like changing folders, starting a repo, cloning, staging, committing and pulling.
+- **Interface:** buttons for common jobs like changing folders, starting a repo, cloning, staging, committing, pulling and pushing.
 
 Every button types a **real git command** into the Console and switches you there, so you see exactly what ran and what it printed. The more you use it, the more you'll know the commands yourself. That's the point.
 
@@ -25,7 +25,7 @@ Every button types a **real git command** into the Console and switches you ther
 
 - **Console:** a real Git Bash with tab completion, command history and colour output
 - **Folder browser** with saved folders you can jump back to
-- **Git buttons** for init, clone, status, add, commit and pull, each explaining its options and showing the exact command before it runs
+- **Git buttons** for init, clone, status, add, commit, push and pull, each explaining its options and showing the exact command before it runs
 - **One-click GitHub setup:** connect a folder to a repo you made on GitHub, from init all the way to the first push
 - **Committing as** in the top bar, so you always know which name your commits go out under. Change your git name and email in Settings; your email stays hidden.
 

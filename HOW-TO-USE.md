@@ -67,7 +67,7 @@ In the top-right corner of every tab, **Committing as** shows, in cyan, the name
 
 Once you've picked a folder, a **GIT** section appears under CD. Which buttons you see depends on whether the folder is already a git repository.
 
-Each button opens a panel listing the different ways to run that command, with a short explanation of each. The bottom of the panel shows the **exact command** that will run, and it updates as you choose. Press **Run** to send it to the Console.
+Each button opens a panel listing the different ways to run that command. Under each command is a note on what it does; click **> what it does** to fold it open or closed. The bottom of the panel shows the **exact command** that will run, and it updates as you choose. Press **Run** to send it to the Console.
 
 #### In a folder that isn't a repository yet
 
@@ -101,9 +101,12 @@ Each button opens a panel listing the different ways to run that command, with a
 | **Status** | See what's changed and what's staged | Runs `git status` right away |
 | **Add** | Choose what goes into your next commit | `git add .` (this folder down) · `git add -A` (everything) · `git add -u` (only files git already tracks) · `git add <files>` (pick from a list of changed files) |
 | **Commit** | Save your staged changes with a message | `-m` (normal) · `-am` (stage tracked files and commit in one go) · `--amend -m` (rewrite the last commit) · `--amend --no-edit` (add to the last commit) |
+| **Push** | Upload your commits to GitHub | `git push` · `git push -u origin <branch>` (a branch's first push; picked for you automatically when needed) · `git push --force-with-lease` (only after amending or rebasing pushed commits) · `git push --tags` |
 | **Pull** | Get the latest commits from GitHub | `git pull` · `git pull --rebase` (keeps history in a straight line) · `git pull --ff-only` (only updates if it's safe to without merging) |
 
-The panels warn you about common mix-ups, like trying to commit when nothing is staged, or pulling on a branch that isn't connected to GitHub yet.
+The panels warn you about common mix-ups, like trying to commit when nothing is staged, pulling on a branch that isn't connected to GitHub yet, or pushing when GitHub has commits you haven't pulled.
+
+**The everyday loop:** **Add** → **Commit** → **Push**. Before you start working, **Pull** to get any changes made elsewhere.
 
 ---
 
@@ -125,7 +128,7 @@ git config --global user.email "you@example.com"
 | Setting | What it does |
 | --- | --- |
 | **Switch to the Console after an Interface action** | On by default, so you see every command that runs. Turn it off to stay in Interface mode. |
-| **Explain git commands in Interface panels** | Turn off once you know the commands, for shorter panels. |
+| **Explain git commands in Interface panels** | Whether each command's *what it does* note starts open. Turn it off once you know the commands; you can still open any note by clicking it. |
 | **Show who you commit as in the top bar** | Shows or hides **Committing as** in the top-right corner. |
 | **Also show your git email** | Shows your email next to your name in the top bar. Off by default, so it isn't on screen in streams or screenshots. |
 | **Default branch for git init** | The branch name Init suggests (`main` unless you change it). |
