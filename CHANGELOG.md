@@ -2,6 +2,11 @@
 
 All notable changes to Terminal-J are listed here, newest first.
 
+## 0.3.1
+
+### Added
+- **Previously Used** button under CD. Terminal-J remembers the last folder you were in, and next time you open it, one click takes you back (`cd` runs in the Console as usual). The button shows the folder's name, and it only appears when that folder still exists and you're not already in it.
+
 ## 0.3
 
 ### Added

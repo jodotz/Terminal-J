@@ -53,6 +53,10 @@ Press **CD** to open the folder browser.
 - Use **<** to go back and **^** (or Backspace) to go up a level, or type or paste a path into the bar.
 - Press **cd here** (or **cd *folder*** when one is selected) to move there. You'll see the `cd` command run in the Console.
 
+**Going back to where you were last time**
+
+Terminal-J remembers the last folder you were in. Next time you open it, a **Previously Used: *folder*** button appears under **CD**. Click it to jump straight back; the `cd` runs in the Console like any other jump. Hover over it to see the full path. It doesn't show if that folder is gone or you're already in it.
+
 **Saving folders you use a lot**
 
 - Press **Save folder** to pin the folder you're looking at to the **SAVED** list on the left.
