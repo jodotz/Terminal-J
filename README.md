@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.ico" width="128" alt="Terminal-J icon">
+  <img src="icon.svg" width="128" alt="Terminal-J icon">
 </p>
 
 <h1 align="center">Terminal-J</h1>
@@ -7,6 +7,8 @@
 <p align="center">
   A friendlier way to use <b>Git Bash</b>: shortcuts for everyday git work that also teach you the real commands as you go.
 </p>
+
+<p align="center"><b>Version 0.2</b> · <a href="HOW-TO-USE.md">How to use</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 ---
 
@@ -19,6 +21,14 @@ Terminal-J is a Windows app that runs a real Git Bash session inside a cleaner w
 
 Every button types a **real git command** into the Console and switches you there, so you see exactly what ran and what it printed. The more you use it, the more you'll know the commands yourself. That's the point.
 
+## Features
+
+- **Console:** a real Git Bash with tab completion, command history and colour output
+- **Folder browser** with saved folders you can jump back to
+- **Git buttons** for init, clone, status, add, commit and pull, each explaining its options and showing the exact command before it runs
+- **One-click GitHub setup:** connect a folder to a repo you made on GitHub, from init all the way to the first push
+- **Committing as** in the top bar, so you always know which name your commits go out under. Change your git name and email in Settings; your email stays hidden.
+
 ## Installing
 
 1. Install **[Git for Windows](https://git-scm.com/download/win)** if you don't have it. Terminal-J uses its Git Bash, so it won't start without it. The default install options are fine.
@@ -28,126 +38,7 @@ Every button types a **real git command** into the Console and switches you ther
 
 > **Tip:** To open Terminal-J in a particular folder, make a shortcut and add `-- C:\path\to\folder` after the program path, or run `Terminal-J.exe -- C:\path\to\folder`.
 
-## The tabs
+## Learn more
 
-Terminal-J has three tabs at the top: **Console**, **Interface** and **Settings**. Click one to switch, or press **Ctrl+Tab** to cycle through them (**Ctrl+Shift+Tab** goes back).
-
----
-
-## Console
-
-This is Git Bash. Your prompt shows who you are, the folder you're in and, inside a repository, the current branch:
-
-```
-you@your-pc MINGW64 ~/Projects/my-game (main)
-$ git status
-```
-
-**Handy keys**
-
-| Keys | What it does |
-| --- | --- |
-| **Up / Down** | Scroll through commands you've typed before (remembered between sessions) |
-| **Tab** | Finish what you're typing: git commands, branch names, files and folders |
-| **Ctrl+C** | Copy selected text, or stop the command that's running if nothing is selected |
-| **Ctrl+L** | Clear the screen |
-
-**Extra commands** that only Terminal-J understands:
-
-| Command | What it does |
-| --- | --- |
-| `help` | Lists these commands and the keyboard shortcuts |
-| `save` | Saves the folder you're in to your **Saved** list (or `save some/folder`) |
-| `saved` | Lists your saved folders, each with the `cd` command that gets you there |
-| `history` | Shows the commands you've typed |
-| `clear` or `cls` | Clears the screen |
-| `exit` | Closes Terminal-J |
-
----
-
-## Interface
-
-### Changing folders (CD)
-
-Press **CD** to open the folder browser.
-
-- **Double-click** a folder to go inside it. Folders that are git repositories show in **green**.
-- Use **<** to go back and **^** (or Backspace) to go up a level, or type or paste a path into the bar.
-- Press **cd here** (or **cd *folder*** when one is selected) to move there. You'll see the `cd` command run in the Console.
-
-**Saving folders you use a lot**
-
-- Press **Save folder** to pin the folder you're looking at to the **SAVED** list on the left.
-- **Click** a saved folder to look inside it, **double-click** it to jump straight there, and **right-click** it to remove it.
-- Click the **SAVED** or **PLACES** heading to fold that list away.
-
-### Git buttons
-
-Once you've picked a folder, a **GIT** section appears under CD. Which buttons you see depends on whether the folder is already a git repository.
-
-Each button opens a panel listing the different ways to run that command, with a short explanation of each. The bottom of the panel shows the **exact command** that will run, and it updates as you choose. Press **Run** to send it to the Console.
-
-#### In a folder that isn't a repository yet
-
-**Init: start a repository**
-- **Connect to a repo I made on GitHub:** the easiest way to get a project onto GitHub.
-  1. Create an empty repository on GitHub and copy its URL.
-  2. Paste the URL, check the branch name (`main`) and first commit message, then press **Run**.
-  3. Terminal-J runs these steps in order, stopping if one fails:
-     ```bash
-     git init -b main
-     git remote add origin <your-url>
-     git add -A
-     git commit -m "Initial commit"
-     git push -u origin main
-     ```
-  4. The first time you push, Git may open a window asking you to sign in to GitHub.
-
-  If you created the GitHub repo with a README, license or .gitignore, tick the box for that. Terminal-J will pull those files down before pushing.
-- **`git init -b <branch>`** or **`git init`:** just make a local repository.
-
-**Clone: download a repository**
-- **`git clone <url>`:** copies it into a new folder named after the repository.
-- **`git clone <url> <folder>`:** same, with a folder name you choose.
-- **`git clone <url> .`:** copies it into the folder you're in (the folder must be empty).
-- Leave **cd into the new folder afterward** ticked to jump straight in.
-
-#### Inside a repository
-
-| Button | What it's for | Options |
-| --- | --- | --- |
-| **Status** | See what's changed and what's staged | Runs `git status` right away |
-| **Add** | Choose what goes into your next commit | `git add .` (this folder down) · `git add -A` (everything) · `git add -u` (only files git already tracks) · `git add <files>` (pick from a list of changed files) |
-| **Commit** | Save your staged changes with a message | `-m` (normal) · `-am` (stage tracked files and commit in one go) · `--amend -m` (rewrite the last commit) · `--amend --no-edit` (add to the last commit) |
-| **Pull** | Get the latest commits from GitHub | `git pull` · `git pull --rebase` (keeps history in a straight line) · `git pull --ff-only` (only updates if it's safe to without merging) |
-
-The panels warn you about common mix-ups, like trying to commit when nothing is staged, or pulling on a branch that isn't connected to GitHub yet.
-
----
-
-## Settings
-
-| Setting | What it does |
-| --- | --- |
-| **Switch to the Console after an Interface action** | On by default, so you see every command that runs. Turn it off to stay in Interface mode. |
-| **Explain git commands in Interface panels** | Turn off once you know the commands, for shorter panels. |
-| **Default branch for git init** | The branch name Init suggests (`main` unless you change it). |
-| **Your Terminal-J data → Open folder** | Opens the folder where Terminal-J keeps your settings, saved folders and history. |
-
-Your saved folders (`saved_dirs.txt`) and history (`history.txt`) are plain text files, so you can back them up or edit them by hand.
-
----
-
-## Troubleshooting
-
-**"Git Bash (bash.exe) was not found"**
-Install [Git for Windows](https://git-scm.com/download/win), then restart Terminal-J.
-
-**A command seems stuck**
-Some commands wait for you to type an answer, like a yes/no prompt. Type it in the Console and press Enter. To give up on a command, press **Ctrl+C**. Terminal-J restarts the shell in the same folder.
-
-**Git opened Notepad**
-Git opens an editor when it needs a longer message, for example during a merge. Write the message, save and close Notepad, and git carries on. To avoid this, give commit messages with `-m` (the Commit button does this for you).
-
-**Push was rejected**
-The GitHub copy has commits you don't have yet. Use **Pull** first, then push again.
+- 📖 **[How to use Terminal-J](HOW-TO-USE.md):** every tab, button and shortcut, step by step
+- 📝 **[Changelog](CHANGELOG.md):** what's new in each version
