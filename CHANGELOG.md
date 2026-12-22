@@ -2,6 +2,23 @@
 
 All notable changes to Terminal-J are listed here, newest first.
 
+## 0.4
+
+### Added
+- **Linux support.** On Linux, the Console runs your own shell instead of Git Bash. Bash, Zsh, Fish, KornShell, Yash, Dash, Ash and sh are supported; it starts with your login shell, and **Settings → Shell** lists the others you have installed.
+- **Open Terminal** button and `terminal` command (Linux): open your terminal app in the folder you're in. It finds Foot, Alacritty, Ghostty, Kitty and a dozen others, and **Settings → Terminal app** picks which one.
+- **Passwords in the Console** (Linux): when git, ssh or sudo needs a username or password, the Console asks for it and hides passwords as you type.
+- **Window Skins:** change the colors of the Interface and the Console in Settings. Comes with Terminal-J, Tokyo Night, Catppuccin, Gruvbox, Nord, Rosé Pine, Matrix and Paper (light), and you can change any color in any of them.
+- **"Wait! A process is currently running."** While a command runs, the Interface now tells you what's running and why the buttons are off, with a button that takes you to the Console.
+
+### Changed
+- Tidier Interface tab: the last folder you used has its own **Previously Used** section so its name fits, the button for the open panel is highlighted, and the top right shows a green **Ready** or orange **Running**.
+- Ctrl+C on Linux stops only the running command, so variables you've set are kept.
+
+### Fixed
+- Pressing **Run** or **cd here** while a command was running closed the panel and did nothing. Those buttons now wait, and what you typed stays.
+- A new repository with no commits yet showed its branch as "detached". It now shows the branch name.
+
 ## 0.3.1
 
 ### Added

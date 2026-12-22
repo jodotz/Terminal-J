@@ -2,7 +2,7 @@
 
 New here? Start with the [README](README.md) to install Terminal-J.
 
-**Contents:** [The tabs](#the-tabs) · [Console](#console) · [Interface](#interface) · [Settings](#settings) · [Troubleshooting](#troubleshooting)
+**Contents:** [The tabs](#the-tabs) · [Console](#console) · [Interface](#interface) · [Settings](#settings) · [Linux](#linux) · [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -14,7 +14,7 @@ Terminal-J has three tabs at the top: **Console**, **Interface** and **Settings*
 
 ## Console
 
-This is Git Bash. Your prompt shows who you are, the folder you're in and, inside a repository, the current branch:
+This is Git Bash on Windows, and [your own shell](#linux) on Linux. Your prompt shows who you are, the folder you're in and, inside a repository, the current branch:
 
 ```
 you@your-pc MINGW64 ~/Projects/my-game (main)
@@ -37,6 +37,7 @@ $ git status
 | `help` | Lists these commands and the keyboard shortcuts |
 | `save` | Saves the folder you're in to your **Saved** list (or `save some/folder`) |
 | `saved` | Lists your saved folders, each with the `cd` command that gets you there |
+| `terminal` | Linux only: opens your terminal app in the folder you're in |
 | `history` | Shows the commands you've typed |
 | `clear` or `cls` | Clears the screen |
 | `exit` | Closes Terminal-J |
@@ -44,6 +45,8 @@ $ git status
 ---
 
 ## Interface
+
+**When the buttons are grayed out:** the Interface and the Console share one shell, and it does one thing at a time. While a command is running you'll see **Wait! A process is currently running**, with the command's name. Press **Show Console** to watch it, answer a question it's asking, or stop it with **Ctrl+C**.
 
 ### Changing folders (CD)
 
@@ -55,7 +58,7 @@ Press **CD** to open the folder browser.
 
 **Going back to where you were last time**
 
-Terminal-J remembers the last folder you were in. Next time you open it, a **Previously Used: *folder*** button appears under **CD**. Click it to jump straight back; the `cd` runs in the Console like any other jump. Hover over it to see the full path. It doesn't show if that folder is gone or you're already in it.
+Terminal-J remembers the last folder you were in. Next time you open it, a **Previously Used** section with that folder's name appears under **CD**. Click it to jump straight back; the `cd` runs in the Console like any other jump. Hover over it to see the full path. It doesn't show if that folder is gone or you're already in it.
 
 **Saving folders you use a lot**
 
@@ -127,10 +130,16 @@ git config --global user.email "you@example.com"
 
 > **Commits showing under the wrong GitHub account?** GitHub matches commits to accounts by **email**. Set the email to one on your GitHub account. To keep your real address private, use the noreply address from **GitHub → Settings → Emails**.
 
+### Window Skin
+
+Pick a skin from the list to change the colors of the whole app. To make it your own, click any color under **INTERFACE** or **CONSOLE** and choose a new one; you'll see the change right away, with a sample of the Console underneath. Terminal-J remembers your changes to each skin separately. **Reset colors** puts the current skin back to how it came.
+
 ### Other settings
 
 | Setting | What it does |
 | --- | --- |
+| **Shell** (Linux) | Which shell the Console uses. See [Linux](#linux). |
+| **Terminal app** (Linux) | Which app **Open Terminal** opens. |
 | **Switch to the Console after an Interface action** | On by default, so you see every command that runs. Turn it off to stay in Interface mode. |
 | **Explain git commands in Interface panels** | Whether each command's *what it does* note starts open. Turn it off once you know the commands; you can still open any note by clicking it. |
 | **Show who you commit as in the top bar** | Shows or hides **Committing as** in the top-right corner. |
@@ -142,16 +151,41 @@ Your saved folders (`saved_dirs.txt`) and history (`history.txt`) are plain text
 
 ---
 
+## Linux
+
+**Your shell.** Terminal-J starts with your login shell and supports Bash, Zsh, Fish, KornShell, Yash, Dash, Ash and sh. Pick another installed one in **Settings → Shell**. Nushell, Elvish and Xonsh aren't supported, because the commands Terminal-J teaches don't work the same way in them.
+
+**Your aliases.** Terminal-J doesn't load the parts of `.bashrc` or `.zshrc` meant for a full terminal, so aliases set there won't be available. In Bash or Zsh, you can still make one with `alias` and it lasts until you close Terminal-J.
+
+**Open Terminal.** Some programs need a full terminal window: `nvim`, `htop`, `lazygit`, `gh auth login`. Press **Open Terminal** under **CD** (or type `terminal`) to open your terminal app in the same folder. On Omarchy, **System default** opens the terminal you've chosen as your default.
+
+**Signing in to GitHub.** When git, ssh or sudo needs a username or password, the Console asks and your next line is the answer. Passwords are hidden and never saved in your history. GitHub doesn't accept your account password here, so the easiest way is the GitHub CLI: press **Open Terminal** and run `gh auth login` once. Pushing then works without asking.
+
+**Adding it to your app launcher.** Create `~/.local/share/applications/terminal-j.desktop` with this inside, using your own folder and username:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Terminal-J
+Exec=/home/you/Apps/Terminal-J/Terminal-J.x86_64
+Categories=Development;
+```
+
+---
+
 ## Troubleshooting
 
 **"Git Bash (bash.exe) was not found"**
 Install [Git for Windows](https://git-scm.com/download/win), then restart Terminal-J.
 
-**A command seems stuck**
-Some commands wait for you to type an answer, like a yes/no prompt. Type it in the Console and press Enter. To give up on a command, press **Ctrl+C**. Terminal-J restarts the shell in the same folder.
+**Linux: "Permission denied" when starting Terminal-J**
+Run `chmod +x Terminal-J.x86_64` in its folder. Zip files made on Windows don't keep that permission.
 
-**Git opened Notepad**
-Git opens an editor when it needs a longer message, for example during a merge. Write the message, save and close Notepad, and git carries on. To avoid this, give commit messages with `-m` (the Commit button does this for you).
+**A command seems stuck**
+Some commands wait for you to type an answer, like a yes/no prompt. Type it in the Console and press Enter. To give up on a command, press **Ctrl+C**. On Windows, Terminal-J restarts the shell in the same folder. On Linux it stops just that command; if the command won't stop, press it again to restart the shell.
+
+**Git opened Notepad (or a terminal window with an editor on Linux)**
+Git opens an editor when it needs a longer message, for example during a merge. Write the message, save and close it, and git carries on. To avoid this, give commit messages with `-m` (the Commit button does this for you).
 
 **Push was rejected**
 The GitHub copy has commits you don't have yet. Use **Pull** first, then push again.
